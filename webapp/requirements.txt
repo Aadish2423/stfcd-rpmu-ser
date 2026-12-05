@@ -1,0 +1,5 @@
+# Web app on top of the base pipeline requirements (../requirements.txt)
+transformers>=4.45
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9

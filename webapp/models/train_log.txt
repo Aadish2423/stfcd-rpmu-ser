@@ -1,0 +1,20 @@
+== training global member on 1224 utterances (validation 216)
+fold=1 epoch=01/50 loss=1.8062 val_acc=0.4491 val_uar=0.4266 alpha={'rqa': 0.058, 'fan_chirp': 0.113}
+fold=1 epoch=05/50 loss=0.6012 val_acc=0.8009 val_uar=0.7951 alpha={'rqa': 0.29, 'fan_chirp': 0.312}
+fold=1 epoch=10/50 loss=0.5395 val_acc=0.8519 val_uar=0.8431 alpha={'rqa': 0.323, 'fan_chirp': 0.397}
+fold=1 epoch=15/50 loss=0.4454 val_acc=0.8657 val_uar=0.8693 alpha={'rqa': 0.319, 'fan_chirp': 0.43}
+fold=1 epoch=20/50 loss=0.3981 val_acc=0.8889 val_uar=0.8959 alpha={'rqa': 0.278, 'fan_chirp': 0.406}
+fold=1 epoch=25/50 loss=0.3840 val_acc=0.8611 val_uar=0.8651 alpha={'rqa': 0.238, 'fan_chirp': 0.387}
+fold=1 epoch=30/50 loss=0.3500 val_acc=0.8611 val_uar=0.8653 alpha={'rqa': 0.216, 'fan_chirp': 0.358}
+fold=1 early_stop epoch=32 best_epoch=20 best_val_uar=0.8959
+== global: validation {"accuracy": 0.8888888888888888, "uar": 0.895935960591133, "macro_f1": 0.8877711652468083} best_epoch=20
+== training segmental member on 1224 utterances (validation 216)
+fold=1 epoch=01/50 loss=1.7917 val_acc=0.5648 val_uar=0.5570 alpha={'rqa': -0.105, 'fan_chirp': 0.094}
+fold=1 epoch=05/50 loss=0.6228 val_acc=0.7222 val_uar=0.7348 alpha={'rqa': -0.339, 'fan_chirp': 0.314}
+fold=1 epoch=10/50 loss=0.5119 val_acc=0.8380 val_uar=0.8391 alpha={'rqa': -0.402, 'fan_chirp': 0.383}
+fold=1 epoch=15/50 loss=0.4911 val_acc=0.7870 val_uar=0.7859 alpha={'rqa': -0.393, 'fan_chirp': 0.406}
+fold=1 epoch=20/50 loss=0.3908 val_acc=0.8565 val_uar=0.8431 alpha={'rqa': -0.338, 'fan_chirp': 0.407}
+fold=1 epoch=25/50 loss=0.3730 val_acc=0.8657 val_uar=0.8647 alpha={'rqa': -0.292, 'fan_chirp': 0.404}
+fold=1 epoch=30/50 loss=0.3487 val_acc=0.8611 val_uar=0.8605 alpha={'rqa': -0.267, 'fan_chirp': 0.395}
+fold=1 early_stop epoch=30 best_epoch=18 best_val_uar=0.9041
+== segmental: validation {"accuracy": 0.9074074074074074, "uar": 0.9040948275862069, "macro_f1": 0.906268187872453} best_epoch=18

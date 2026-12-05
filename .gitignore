@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Large / regenerable data (see README: "Build the feature caches")
+cache/
+data/
+ravdess/
+*.wav
+*.mp3
+
+# Re-runs of the experiments
+results/*_rerun/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emotion Detection</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a78d6'/%3E%3Cpath d='M8 17v-2M12 21V11M16 24V8M20 20v-8M24 17v-2' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M8 17v-2M12 21V11M16 24V8M20 20v-8M24 17v-2"/></svg>
+      </span>
+      <div>
+        <h1>Emotion Detection</h1>
+        <p class="tagline">Speech emotion recognition, running on this computer</p>
+      </div>
+    </div>
+    <span id="status" class="status status-loading" role="status">
+      <span class="dot"></span><span class="status-text">Loading model…</span>
+    </span>
+  </header>
+
+  <main class="layout">
+    <section class="card input-card" aria-labelledby="input-title">
+      <div class="card-head">
+        <h2 id="input-title">Audio</h2>
+        <div class="tabs" role="tablist">
+          <button role="tab" id="tab-record" aria-selected="true" aria-controls="panel-record">Record</button>
+          <button role="tab" id="tab-upload" aria-selected="false" aria-controls="panel-upload">Upload</button>
+        </div>
+      </div>
+
+      <div id="panel-record" role="tabpanel" aria-labelledby="tab-record" class="panel">
+        <div class="recorder">
+          <button id="record-btn" class="record-btn" aria-label="Start recording">
+            <span class="record-icon" aria-hidden="true"></span>
+          </button>
+          <canvas id="scope" class="scope" height="72" aria-hidden="true"></canvas>
+          <p class="record-meta"><span id="record-time">0.0 s</span> <span class="muted">· up to 15 s</span></p>
+          <p class="hint">Say one sentence in your natural voice. 2–5 seconds works best.</p>
+        </div>
+      </div>
+
+      <div id="panel-upload" role="tabpanel" aria-labelledby="tab-upload" class="panel" hidden>
+        <label id="dropzone" class="dropzone" for="file-input">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <span class="drop-title">Drop an audio file here</span>
+          <span class="muted">or click to browse · WAV, MP3, M4A, OGG, FLAC, WebM · max 20 s</span>
+          <input id="file-input" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.webm" hidden>
+        </label>
+      </div>
+
+      <div id="preview" class="preview" hidden>
+        <div class="preview-row">
+          <div class="preview-name">
+            <strong id="clip-name">Recording</strong>
+            <span id="clip-meta" class="muted"></span>
+          </div>
+          <button id="clear-btn" class="btn-ghost" type="button">Remove</button>
+        </div>
+        <audio id="player" controls preload="metadata"></audio>
+      </div>
+
+      <button id="analyze-btn" class="btn-primary" type="button" disabled>
+        <span class="btn-label">Analyze emotion</span>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section class="card result-card" aria-labelledby="result-title" aria-live="polite">
+      <div class="card-head"><h2 id="result-title">Result</h2></div>
+
+      <div id="empty" class="empty">
+        <div class="empty-art" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p>Record or upload speech, then select <strong>Analyze emotion</strong>.</p>
+      </div>
+
+      <div id="result" hidden>
+        <div class="headline">
+          <span id="headline-chip" class="chip"></span>
+          <div>
+            <p class="eyebrow">Detected emotion</p>
+            <p id="headline-label" class="headline-label"></p>
+            <p id="headline-sub" class="muted"></p>
+          </div>
+          <p id="headline-conf" class="headline-conf"></p>
+        </div>
+
+        <ol id="bars" class="bars"></ol>
+
+        <details class="details">
+          <summary>Model details</summary>
+          <dl id="details-list" class="details-grid"></dl>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Model: STFCD-RPMU-SER (WavLM Base+ with fan-chirp speech dynamics and reliability-aware fusion), trained on
+      RAVDESS acted English speech. Cross-validated accuracy is 90.6% on new utterances from known speakers and
+      about 75% on unseen speakers; expect lower accuracy on everyday recordings. Audio is processed locally and not
+      stored. Not for clinical or high-stakes decisions.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
