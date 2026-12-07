@@ -26,6 +26,7 @@ About 1.72M trainable parameters; the WavLM backbone stays frozen.
 - [Repository layout](#repository-layout)
 - [Installation](#installation)
 - [Web app](#web-app)
+- [EmoAssist: emotion-aware voice assistant](#emoassist-emotion-aware-voice-assistant)
 - [Reproducing the experiments](#reproducing-the-experiments)
 - [Limitations](#limitations)
 - [Legacy code](#legacy-code)
@@ -138,6 +139,7 @@ stfcd-rpmu-ser/
 ├── run_safe_dyser.py                 # training + nested cross-validation
 ├── ensemble_safe_results.py          # fixed 50/50 global + segmental ensemble
 ├── results/                          # saved fold-level results (JSON)
+├── emoassist/                        # emotion-aware voice assistant (Whisper + SER + LLM + TTS)
 ├── webapp/                           # local emotion-detection website (FastAPI)
 │   ├── server.py  inference.py  train_deploy.py  start.bat
 │   ├── static/                       #   UI: index.html, styles.css, app.js
@@ -232,6 +234,21 @@ python webapp/train_deploy.py --cache cache --output webapp/models
 The web app's preprocessing mirrors the training caches:
 - **WavLM**: the raw 16 kHz waveform.
 - **Acoustic trajectory, STFCD and RQA**: the peak-normalised waveform.
+
+## EmoAssist: emotion-aware voice assistant
+
+[`emoassist/`](emoassist) is a conversational voice assistant built on this SER model:
+- Whisper transcribes the speech while STFCD-RPMU-SER detects the emotion.
+- An LLM (local Ollama or Claude) replies through emotion-aware prompting.
+- A TTS voice speaks the reply, with rate and pitch adapted to the emotion.
+- **Compare both** sends the same clip through a *Standard AI* (words only) and an
+  *Emotion-Aware AI* side by side.
+
+```bash
+python emoassist/server.py   # http://127.0.0.1:8100
+```
+
+See [emoassist/README.md](emoassist/README.md) for setup, the emotion-to-style table and the API.
 
 ## Reproducing the experiments
 

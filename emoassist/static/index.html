@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EmoAssist · Emotion-aware voice assistant</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 12h2l2-5 3 10 3-8 2 3h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h1>EmoAssist</h1>
+        <p class="muted">A voice assistant that listens to how you say it, not just what you say</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="select-wrap" title="Large language model">
+        <span class="muted">LLM</span>
+        <select id="provider"></select>
+      </label>
+      <div id="status" class="status status-loading"><span class="dot"></span><span class="status-text">Loading models…</span></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ============================================================ input -->
+    <section class="card input-card" aria-labelledby="input-title">
+      <h2 id="input-title" class="card-title">Speak to the assistant</h2>
+
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-record" aria-selected="true">Record</button>
+        <button class="tab" role="tab" id="tab-upload" aria-selected="false">Upload</button>
+        <button class="tab" role="tab" id="tab-samples" aria-selected="false">Samples</button>
+      </div>
+
+      <div id="panel-record" class="panel">
+        <div class="recorder">
+          <button id="record-btn" class="record-btn" aria-label="Start recording">
+            <span class="record-icon" aria-hidden="true"></span>
+          </button>
+          <div class="recorder-side">
+            <canvas id="scope" class="scope" aria-hidden="true"></canvas>
+            <span id="record-time" class="muted small">Tap to record (up to 15 s)</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-upload" class="panel" hidden>
+        <label id="dropzone" class="dropzone">
+          <input id="file-input" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.webm">
+          <strong>Choose an audio file</strong>
+          <span class="muted small">or drop it here · WAV, MP3, M4A, OGG · 1–20 s</span>
+        </label>
+      </div>
+
+      <div id="panel-samples" class="panel" hidden>
+        <p class="muted small sample-note">The same sentence acted with eight emotions (RAVDESS). Compare how each mode answers identical words said differently.</p>
+        <div id="samples" class="samples"></div>
+      </div>
+
+      <div id="preview" class="preview" hidden>
+        <div class="preview-head">
+          <div><strong id="clip-name"></strong> <span id="clip-meta" class="muted small"></span></div>
+          <button id="clear-btn" class="link-btn">Clear</button>
+        </div>
+        <audio id="player" controls></audio>
+      </div>
+
+      <fieldset class="modes">
+        <legend class="small muted">Assistant mode</legend>
+        <label class="mode"><input type="radio" name="mode" value="standard"><span><b>Standard AI</b><small>Words only</small></span></label>
+        <label class="mode"><input type="radio" name="mode" value="emotion"><span><b>Emotion-Aware AI</b><small>Words + tone of voice</small></span></label>
+        <label class="mode"><input type="radio" name="mode" value="compare" checked><span><b>Compare both</b><small>Side by side</small></span></label>
+      </fieldset>
+
+      <button id="send-btn" class="primary-btn" disabled>
+        <span class="spinner" aria-hidden="true"></span><span class="btn-label">Send to assistant</span>
+      </button>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <!-- ============================================================ heard -->
+    <section class="card heard-card" aria-labelledby="heard-title">
+      <div class="card-head">
+        <h2 id="heard-title" class="card-title">What the assistant heard</h2>
+        <span id="timing" class="muted small"></span>
+      </div>
+      <div id="heard-empty" class="empty muted">Send a clip to see the transcript and the detected emotion.</div>
+      <div id="heard" hidden>
+        <blockquote id="transcript" class="transcript"></blockquote>
+        <div class="emotion-head">
+          <span id="emo-chip" class="emo-chip"></span>
+          <div>
+            <div class="emo-label"><span id="emo-label"></span> <span id="emo-conf" class="muted"></span></div>
+            <div id="emo-sub" class="muted small"></div>
+          </div>
+        </div>
+        <p id="low-conf" class="note" hidden>Low confidence: the Emotion-Aware reply falls back to a neutral style and voice.</p>
+        <ul id="bars" class="bars"></ul>
+      </div>
+    </section>
+
+    <!-- ============================================================ chat -->
+    <section class="card chat-card" aria-labelledby="chat-title">
+      <div class="card-head">
+        <h2 id="chat-title" class="card-title">Conversation</h2>
+        <div class="chat-actions">
+          <button id="play-both" class="ghost-btn" hidden>Play both replies</button>
+          <button id="reset-btn" class="ghost-btn">New conversation</button>
+        </div>
+      </div>
+      <div id="columns" class="columns">
+        <div class="column" data-mode="standard">
+          <div class="column-head"><b>Standard AI</b><span class="muted small">Transcript only · neutral voice</span></div>
+          <div class="thread" id="thread-standard"><p class="empty muted">No messages yet.</p></div>
+        </div>
+        <div class="column" data-mode="emotion">
+          <div class="column-head"><b>Emotion-Aware AI</b><span class="muted small">Transcript + emotion · adaptive voice</span></div>
+          <div class="thread" id="thread-emotion"><p class="empty muted">No messages yet.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer muted small">
+    Speech-to-text: Whisper · Emotion: STFCD-RPMU-SER (WavLM + speech dynamics) · Runs locally except the Claude option.
+    Emotion predictions come from acted English speech and are only indicative.
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

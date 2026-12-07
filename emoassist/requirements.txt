@@ -1,0 +1,3 @@
+# EmoAssist, on top of ../requirements.txt and ../webapp/requirements.txt
+httpx>=0.27          # Ollama client
+anthropic>=1.5       # optional: Claude back end
